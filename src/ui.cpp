@@ -12,7 +12,7 @@ constexpr std::size_t SKY_WIDTH = 30;                                 // left an
 constexpr std::size_t PANEL_WIDTH = FRAME_INNER - SKY_WIDTH - 1;      // right telemetry column
 constexpr std::size_t LABEL_WIDTH = 13;
 constexpr std::size_t TABLE_WIDTH = 96;                               // mission log width
-constexpr std::size_t BOARD_WIDTH = 84;                               // leaderboard width
+constexpr std::size_t BOARD_WIDTH = 86;                               // leaderboard width
 constexpr int SKY_ROWS = 16;
 constexpr int SPRITE_ROWS = 4;
 constexpr int FLAME_ROWS = 2;
@@ -610,7 +610,7 @@ int showEventCard(const EventCard& card, const FlightState& s, const LaunchConfi
         lines.push_back({"[" + std::to_string(i + 1) + "] " + card.options[i], Color::CYAN});
     }
     std::cout << '\n';
-    drawBox("!! " + card.title + " !!", lines, card.color, MENU_WIDTH + 6);
+    drawBox("!! " + card.title + " !!", lines, card.color, FRAME_INNER);
     return readInt("Your call, Flight Director", 1, static_cast<int>(card.options.size()));
 }
 
@@ -648,7 +648,7 @@ void showMissionLog(const LoadResult& data) {
 // Top 10 missions by score.
 void showLeaderboard(const LoadResult& data) {
     const std::vector<MissionRecord> best = topMissions(data.records, LEADERBOARD_SIZE);
-    std::vector<BoxLine> lines = {{"RANK  DIRECTOR        SCORE   OUTCOME     ROCKET      PAYLOAD      LEVEL  DATE",
+    std::vector<BoxLine> lines = {{"RANK  DIRECTOR       SCORE   OUTCOME     ROCKET      PAYLOAD      LEVEL  DATE",
                                    Color::GRAY}};
     for (std::size_t i = 0; i < best.size(); ++i) {
         lines.push_back({leaderboardRow(i + 1, best[i]), rankColor(i + 1)});
