@@ -1,0 +1,57 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Mission Control",
+            "type": "process",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "-Wall",
+                "-Wextra",
+                "-O2",
+                "-g",
+                "${workspaceFolder}/src/main.cpp",
+                "${workspaceFolder}/src/utils.cpp",
+                "${workspaceFolder}/src/rocket.cpp",
+                "${workspaceFolder}/src/physics.cpp",
+                "${workspaceFolder}/src/events.cpp",
+                "${workspaceFolder}/src/score.cpp",
+                "${workspaceFolder}/src/storage.cpp",
+                "${workspaceFolder}/src/ui.cpp",
+                "-o",
+                "${workspaceFolder}/missioncontrol"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Compile all src/*.cpp files with g++ (C++17, all warnings on)"
+        },
+        {
+            "label": "Run Mission Control",
+            "type": "shell",
+            "command": "./missioncontrol",
+            "windows": {
+                "command": ".\\missioncontrol.exe"
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Build Mission Control",
+            "presentation": {
+                "reveal": "always",
+                "focus": true,
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": [],
+            "group": "test",
+            "detail": "Build, then play the game in the integrated terminal"
+        }
+    ]
+}

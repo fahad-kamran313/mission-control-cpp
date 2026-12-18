@@ -1,0 +1,26 @@
+# Compiled binaries
+missioncontrol
+missioncontrol.exe
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+*.ilk
+*.dSYM/
+
+# Player save data (generated at runtime)
+data/*.csv
+!data/.gitkeep
+
+# Editor / OS files (keep the shared tasks.json and launch.json)
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local test artefacts
+tests/output/
