@@ -132,4 +132,4 @@ Difficulty changes event chance per second, max events, risk multiplier and fuel
 - [x] Compile with `-Wall -Wextra` — zero warnings
 - [x] Test: every outcome, bad input, missing/corrupted file, all events
 - [x] README.md, .gitignore
-- [ ] Git commits per milestone, public GitHub repo `mission-control-cpp`
+- [x] Git commits per milestone, public GitHub repo `mission-control-cpp`
