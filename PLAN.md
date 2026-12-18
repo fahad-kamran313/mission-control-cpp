@@ -97,7 +97,7 @@ Outcomes:
 
 ```
 base  = altitudePts (4 per km, max 120 km)  * outcome factor (crash 0.25, abort 0.5)
-      + fuelPts      (10 per % fuel left, orbit only)
+      + fuelPts      (20 per % fuel left, orbit only)
       + payloadPts   (payload reward, halved if damaged, orbit only)
       + orbitBonus   (1000, orbit only)
       + decisionPts  (from event choices, can be negative)
@@ -109,7 +109,7 @@ total = max(0, base * difficultyMultiplier)   // Easy 1.0, Normal 1.5, Hard 2.0
 
 | Event | Choices |
 |-------|---------|
-| Engine fault | Shut down engine (thrust capped 75%) / Push through (explosion risk) / Abort |
+| Engine fault | Shut down engine (thrust capped 78%) / Push through (explosion risk) / Abort |
 | Fuel leak | Seal tank (lose 12% fuel now) / Ignore (continuous leak) / Abort |
 | Bad weather (below 15 km) | Hold course (more drag) / Throttle down (less thrust) / Punch through (loss-of-control risk) |
 | Solar flare | Shield payload (less thrust) / Ignore (risk payload damage) |
@@ -121,15 +121,15 @@ Difficulty changes event chance per second, max events, risk multiplier and fuel
 
 - [x] Check compiler (g++ 16.2 MinGW-w64 found) and git
 - [x] Write PLAN.md
-- [ ] Project skeleton, `.vscode/tasks.json`, `.vscode/launch.json`
-- [ ] utils module
-- [ ] rocket data module
-- [ ] physics module (+ tuning harness)
-- [ ] UI module
-- [ ] events module
-- [ ] score + storage modules
-- [ ] main loop
-- [ ] Compile with `-Wall -Wextra` — zero warnings
-- [ ] Test: every outcome, bad input, missing/corrupted file, all events
-- [ ] README.md, .gitignore
+- [x] Project skeleton, `.vscode/tasks.json`, `.vscode/launch.json`
+- [x] utils module
+- [x] rocket data module
+- [x] physics module (+ tuning harness)
+- [x] UI module
+- [x] events module
+- [x] score + storage modules
+- [x] main loop
+- [x] Compile with `-Wall -Wextra` — zero warnings
+- [x] Test: every outcome, bad input, missing/corrupted file, all events
+- [x] README.md, .gitignore
 - [ ] Git commits per milestone, public GitHub repo `mission-control-cpp`
